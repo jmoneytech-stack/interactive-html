@@ -1,0 +1,54 @@
+{
+  "title": "Statusline Theme Preview",
+  "subtitle": "Reusable statuslinePreview component example",
+  "sourceScope": "example/statusline-theme.vim",
+  "summaryCards": [
+    { "label": "Modes", "value": "2", "detail": "normal and insert", "accent": "info" },
+    { "label": "Colors", "value": "5", "detail": "validated hex values", "accent": "good" }
+  ],
+  "mainVisual": {
+    "type": "statuslinePreview",
+    "title": "Editor statusline",
+    "caption": "Use this shape for Lightline, lualine, tmux, prompt, and terminal bar previews.",
+    "background": "#101014",
+    "foreground": "#E6E6E6",
+    "sampleLines": [
+      "local mode = vim.fn.mode()",
+      "return require('theme').statusline(mode)"
+    ],
+    "modes": {
+      "normal": {
+        "label": "Normal",
+        "segments": [
+          { "text": " NORMAL ", "fg": "#101014", "bg": "#8AADF4", "style": "bold" },
+          { "text": " statusline.lua ", "fg": "#E6E6E6", "bg": "#242438" }
+        ],
+        "right": [
+          { "text": " 100% ", "fg": "#101014", "bg": "#A6DA95" }
+        ]
+      },
+      "insert": {
+        "label": "Insert",
+        "segments": [
+          { "text": " INSERT ", "fg": "#101014", "bg": "#A6DA95", "style": "bold" },
+          { "text": " statusline.lua ", "fg": "#E6E6E6", "bg": "#242438" }
+        ],
+        "right": [
+          { "text": " 12:4 ", "fg": "#101014", "bg": "#F5BDE6" }
+        ]
+      }
+    }
+  },
+  "evidence": {
+    "type": "sourceManifest",
+    "sources": [
+      { "kind": "file", "path": "example/statusline-theme.vim", "role": "theme source", "lines": 42, "modified": "unchanged" }
+    ]
+  },
+  "verification": {
+    "status": "Example validates and renders through the bundled renderer.",
+    "checks": [
+      { "name": "Hex colors valid", "result": "pass" }
+    ]
+  }
+}

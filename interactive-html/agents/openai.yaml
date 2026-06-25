@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interactive HTML"
+  short_description: "Create validated standalone interactive HTML reports"
+  default_prompt: "Use $interactive-html to create and validate a source-grounded standalone interactive HTML report."

@@ -1,0 +1,58 @@
+{
+  "title": "Repository Audit Report",
+  "subtitle": "Reusable repo-audit shape with findings, table, and source manifest",
+  "sourceScope": "example/repo @ main",
+  "summaryCards": [
+    { "label": "Files read", "value": "4", "detail": "README, manifest, tests, CI", "accent": "info" },
+    { "label": "Findings", "value": "3", "detail": "1 high, 1 medium, 1 info", "accent": "warn" }
+  ],
+  "mainVisual": {
+    "type": "tabs",
+    "tabs": [
+      {
+        "label": "Sources",
+        "content": {
+          "type": "sourceManifest",
+          "sources": [
+            { "kind": "file", "path": "README.md", "role": "usage contract", "lines": 84, "modified": "unchanged" },
+            { "kind": "file", "path": "package.json", "role": "dependencies", "lines": 42, "modified": "unchanged" },
+            { "kind": "command", "command": "npm test", "role": "verification", "result": "failed", "detail": "missing dependency in example" }
+          ]
+        }
+      },
+      {
+        "label": "Risk Table",
+        "content": {
+          "type": "table",
+          "title": "Audit snapshot",
+          "columns": [
+            { "key": "area", "label": "Area" },
+            { "key": "risk", "label": "Risk" },
+            { "key": "next", "label": "Next Action" }
+          ],
+          "rows": [
+            { "area": "Install", "risk": "high", "next": "pin dependency versions" },
+            { "area": "Tests", "risk": "medium", "next": "document required fixtures" },
+            { "area": "Docs", "risk": "info", "next": "add quickstart command" }
+          ]
+        }
+      }
+    ]
+  },
+  "findings": [
+    { "severity": "high", "title": "Install path is under-specified", "evidence": "README.md", "detail": "Example placeholder for a concrete audit finding." },
+    { "severity": "medium", "title": "Test fixture setup is implicit", "evidence": "tests/", "detail": "Example placeholder." },
+    { "severity": "info", "title": "License is declared", "evidence": "package.json" }
+  ],
+  "recommendations": [
+    { "priority": "high", "text": "Pin the install command and dependency versions." },
+    { "priority": "medium", "text": "Add a repeatable test fixture setup step." }
+  ],
+  "verification": {
+    "status": "Example report shape only.",
+    "checks": [
+      { "name": "Source manifest present", "result": "pass" },
+      { "name": "Findings filterable", "result": "pass" }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Option Comparison Report",
+  "subtitle": "Reusable decision-table shape",
+  "sourceScope": "example/options.md",
+  "summaryCards": [
+    { "label": "Options", "value": "3", "detail": "template, custom, defer", "accent": "info" },
+    { "label": "Recommendation", "value": "Template", "detail": "fastest repeatable path", "accent": "good" }
+  ],
+  "mainVisual": {
+    "type": "table",
+    "title": "Decision matrix",
+    "caption": "Use tables for comparisons that should be scannable and printable.",
+    "columns": [
+      { "key": "option", "label": "Option" },
+      { "key": "speed", "label": "Speed" },
+      { "key": "quality", "label": "Quality" },
+      { "key": "risk", "label": "Risk" }
+    ],
+    "rows": [
+      { "option": "Use renderer template", "speed": "high", "quality": "consistent", "risk": "low" },
+      { "option": "Hand-write HTML", "speed": "medium", "quality": "variable", "risk": "medium" },
+      { "option": "Defer artifact", "speed": "high", "quality": "none", "risk": "high" }
+    ]
+  },
+  "findings": [
+    { "severity": "info", "title": "Table components are better than raw HTML for source-derived matrices", "evidence": "component: table" }
+  ],
+  "recommendations": [
+    { "priority": "medium", "text": "Use this preset for option reviews, benchmark summaries, and weighted comparisons." }
+  ],
+  "verification": {
+    "status": "Example validates and renders.",
+    "checks": [
+      { "name": "Table component present", "result": "pass" }
+    ]
+  }
+}

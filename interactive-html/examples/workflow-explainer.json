@@ -1,0 +1,48 @@
+{
+  "title": "Workflow Explainer",
+  "subtitle": "Reusable timeline and details shape",
+  "sourceScope": "example/runbook.md",
+  "summaryCards": [
+    { "label": "Steps", "value": "4", "detail": "inspect, plan, render, verify", "accent": "info" },
+    { "label": "Failure paths", "value": "2", "detail": "validation and source drift", "accent": "warn" }
+  ],
+  "mainVisual": {
+    "type": "tabs",
+    "tabs": [
+      {
+        "label": "Timeline",
+        "content": {
+          "type": "timeline",
+          "events": [
+            { "status": "done", "time": "1", "title": "Inspect source", "detail": "Read files, commands, or repo state." },
+            { "status": "done", "time": "2", "title": "Build report JSON", "detail": "Choose components from the preset." },
+            { "status": "active", "time": "3", "title": "Render HTML", "detail": "Use render_report.py." },
+            { "status": "pending", "time": "4", "title": "Verify artifact", "detail": "Validate JSON and parse rendered HTML." }
+          ]
+        }
+      },
+      {
+        "label": "Failure paths",
+        "content": {
+          "type": "details",
+          "items": [
+            { "summary": "Validation fails", "content": "Fix the report JSON before rendering." },
+            { "summary": "Source drift is possible", "content": "Refresh the source manifest and regenerate the report." }
+          ]
+        }
+      }
+    ]
+  },
+  "evidence": {
+    "type": "sourceManifest",
+    "sources": [
+      { "kind": "file", "path": "example/runbook.md", "role": "workflow source", "lines": 24, "modified": "unchanged" }
+    ]
+  },
+  "verification": {
+    "status": "Example validates and renders.",
+    "checks": [
+      { "name": "Timeline present", "result": "pass" }
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "_meta": {
+    "purpose": "Demo data only. Use this file to learn the report schema and component shapes; do not treat any finding, command, path, or recommendation here as real evidence.",
+    "source": "interactive-html skill sample"
+  },
+  "title": "Catppuccin Ghostty Repo Report",
+  "subtitle": "Theme generation, structure, and verification",
+  "sourceScope": "github.com/catppuccin/ghostty @ main",
+  "summaryCards": [
+    { "label": "Theme files", "value": "4", "detail": "Latte, Frappé, Macchiato, Mocha", "accent": "info" },
+    { "label": "Generated", "value": "Yes", "detail": "from ghostty.tera", "accent": "good" },
+    { "label": "Findings", "value": "3", "detail": "1 info · 1 low · 1 medium", "accent": "warn" },
+    { "label": "License", "value": "MIT", "detail": "permissive", "accent": "good" }
+  ],
+  "mainVisual": {
+    "type": "tabs",
+    "tabs": [
+      {
+        "label": "Statusline",
+        "content": {
+          "type": "statuslinePreview",
+          "title": "Theme statusline preview",
+          "caption": "Mode buttons swap the rendered segment colors.",
+          "background": "#1e1e2e",
+          "foreground": "#cdd6f4",
+          "sampleLines": [
+            "local theme = require('catppuccin')",
+            "theme.setup({ flavour = 'mocha' })",
+            "vim.cmd.colorscheme('catppuccin')"
+          ],
+          "modes": {
+            "normal": {
+              "label": "Normal",
+              "segments": [
+                { "text": " NORMAL ", "fg": "#1e1e2e", "bg": "#89b4fa", "style": "bold" },
+                { "text": " repo-report.json ", "fg": "#cdd6f4", "bg": "#313244" }
+              ],
+              "middle": [
+                { "text": " main ", "fg": "#a6e3a1", "bg": "#1e1e2e" }
+              ],
+              "right": [
+                { "text": " utf-8 ", "fg": "#cdd6f4", "bg": "#313244" },
+                { "text": " 42:7 ", "fg": "#1e1e2e", "bg": "#f5e0dc" }
+              ]
+            },
+            "insert": {
+              "label": "Insert",
+              "segments": [
+                { "text": " INSERT ", "fg": "#1e1e2e", "bg": "#a6e3a1", "style": "bold" },
+                { "text": " repo-report.json ", "fg": "#cdd6f4", "bg": "#313244" }
+              ],
+              "right": [
+                { "text": " modified ", "fg": "#1e1e2e", "bg": "#f9e2af" },
+                { "text": " 42:7 ", "fg": "#1e1e2e", "bg": "#a6e3a1" }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "label": "Palette",
+        "content": {
+          "type": "colorSwatches",
+          "swatches": [
+            { "name": "Rosewater", "hex": "#f5e0dc" },
+            { "name": "Mauve", "hex": "#cba6f7" },
+            { "name": "Blue", "hex": "#89b4fa" },
+            { "name": "Green", "hex": "#a6e3a1" },
+            { "name": "Base", "hex": "#1e1e2e" }
+          ]
+        }
+      },
+      {
+        "label": "Before / After",
+        "content": {
+          "type": "beforeAfter",
+          "beforeLabel": "Latte",
+          "afterLabel": "Mocha",
+          "before": { "type": "code", "filename": "catppuccin-latte.conf", "language": "ini", "code": "background = eff1f5\nforeground = 4c4f69\ncursor-color = dc8a78" },
+          "after": { "type": "code", "filename": "catppuccin-mocha.conf", "language": "ini", "code": "background = 1e1e2e\nforeground = cdd6f4\ncursor-color = f5e0dc" }
+        }
+      },
+      {
+        "label": "Build",
+        "content": {
+          "type": "terminal",
+          "title": "make themes",
+          "lines": [
+            { "prompt": "$", "command": "tera --template ghostty.tera --out themes/" },
+            { "output": "rendered 4 flavors -> themes/catppuccin-*.conf" },
+            { "prompt": "$", "command": "ls themes/" },
+            { "output": "catppuccin-latte.conf  catppuccin-frappe.conf\ncatppuccin-macchiato.conf  catppuccin-mocha.conf" }
+          ]
+        }
+      }
+    ]
+  },
+  "findings": [
+    {
+      "severity": "info",
+      "title": "Theme is generated from ghostty.tera",
+      "evidence": "filename: themes/catppuccin-{{ flavor.identifier }}.conf"
+    },
+    {
+      "severity": "low",
+      "title": "No CI check pins the tera version",
+      "evidence": ".github/workflows/build.yml",
+      "detail": "A floating tera version could change rendering output between runs."
+    },
+    {
+      "severity": "medium",
+      "title": "cursor-color differs from upstream spec for Frappé",
+      "evidence": "themes/catppuccin-frappe.conf:3",
+      "detail": "Expected f2d5cf (Rosewater) but file emits a near-duplicate value."
+    }
+  ],
+  "evidence": [
+    { "label": "Template source", "type": "code", "value": "cursor-color = {{ flavor.colors.rosewater.hex }}\nbackground   = {{ flavor.colors.base.hex }}" },
+    { "type": "details", "items": [
+      { "summary": "How flavors are enumerated", "content": { "type": "code", "language": "toml", "code": "[[flavor]]\nidentifier = \"latte\"\n[[flavor]]\nidentifier = \"mocha\"" } }
+    ]}
+  ],
+  "recommendations": [
+    { "priority": "medium", "text": "Pin the tera version in CI", "rationale": "Guarantees reproducible theme output across builds." },
+    { "priority": "low", "text": "Add a snapshot test comparing generated .conf files to a checked-in golden copy." },
+    "Document the generation step in the README so contributors don't hand-edit generated files."
+  ],
+  "verification": {
+    "status": "Spot-checked 4/4 generated theme files against the template.",
+    "checks": [
+      { "name": "All 4 flavors present", "result": "pass" },
+      { "name": "Files match ghostty.tera output", "result": "pass", "detail": "byte-for-byte on a clean render" },
+      { "name": "Frappé cursor-color matches spec", "result": "warn", "detail": "near-duplicate, see medium finding" },
+      { "name": "CI pins toolchain versions", "result": "fail" }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+venv/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+*.html
+!interactive-html/assets/base-report-template.html

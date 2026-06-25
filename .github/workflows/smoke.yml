@@ -1,0 +1,29 @@
+name: Smoke
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile scripts
+        run: |
+          python -m py_compile interactive-html/scripts/render_report.py interactive-html/scripts/validate_report.py interactive-html/scripts/smoke_test.py
+      - name: Validate examples
+        run: |
+          for file in interactive-html/assets/sample-report.json interactive-html/examples/*.json; do
+            python -m json.tool "$file" >/dev/null
+            python interactive-html/scripts/validate_report.py "$file"
+          done
+      - name: Smoke render
+        run: |
+          python interactive-html/scripts/smoke_test.py --output-dir /tmp/interactive-html-smoke
