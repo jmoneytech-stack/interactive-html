@@ -15,6 +15,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Check harness entrypoints
+        run: |
+          test -f AGENTS.md
+          test -f CLAUDE.md
+          test -f GEMINI.md
+          test -f HERMES.md
+          test -f interactive-html/SKILL.md
+          ! grep -R "/Users/joemoney" AGENTS.md CLAUDE.md GEMINI.md HERMES.md README.md interactive-html
       - name: Compile scripts
         run: |
           python -m py_compile interactive-html/scripts/render_report.py interactive-html/scripts/validate_report.py interactive-html/scripts/smoke_test.py

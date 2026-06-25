@@ -1,6 +1,6 @@
 ---
 name: interactive-html
-description: Create source-grounded standalone visual or interactive HTML reports. Use when Codex is asked to make a shareable/local HTML report, visual dashboard, interactive explanation, before-after comparison, audit report, config walkthrough, proposed-change preview, workflow explainer, or file/repo/tool comparison from local files, configs, logs, command output, source code, or runtime state.
+description: Create source-grounded standalone visual or interactive HTML reports. Use when the agent is asked to make a shareable/local HTML report, visual dashboard, interactive explanation, before-after comparison, audit report, config walkthrough, proposed-change preview, workflow explainer, or file/repo/tool comparison from local files, configs, logs, command output, source code, or runtime state.
 ---
 
 # Interactive HTML
@@ -18,14 +18,14 @@ Create durable `.html` reports that explain real source material visually. Use t
 4. Validate the JSON before rendering:
 
 ```sh
-SKILL_DIR="/path/to/interactive-html"
+SKILL_DIR="${INTERACTIVE_HTML_SKILL_DIR:-/path/to/interactive-html}"
 python3 "$SKILL_DIR/scripts/validate_report.py" /tmp/report.json
 ```
 
 5. Render with the vendored stdlib-only renderer:
 
 ```sh
-SKILL_DIR="/path/to/interactive-html"
+SKILL_DIR="${INTERACTIVE_HTML_SKILL_DIR:-/path/to/interactive-html}"
 python3 "$SKILL_DIR/scripts/render_report.py" --validate /tmp/report.json -o /path/to/report.html
 ```
 
@@ -98,7 +98,7 @@ If hand-writing HTML, keep it self-contained with inline CSS/JS and no CDNs, ext
 For template-rendered reports:
 
 ```sh
-SKILL_DIR="/path/to/interactive-html"
+SKILL_DIR="${INTERACTIVE_HTML_SKILL_DIR:-/path/to/interactive-html}"
 python3 "$SKILL_DIR/scripts/validate_report.py" /tmp/report.json
 python3 "$SKILL_DIR/scripts/render_report.py" --validate /tmp/report.json -o /path/to/report.html
 test -f /path/to/report.html
@@ -116,7 +116,7 @@ PY
 For skill maintenance, run the bundled smoke test:
 
 ```sh
-SKILL_DIR="/path/to/interactive-html"
+SKILL_DIR="${INTERACTIVE_HTML_SKILL_DIR:-/path/to/interactive-html}"
 python3 "$SKILL_DIR/scripts/smoke_test.py"
 ```
 
