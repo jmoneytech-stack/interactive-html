@@ -22,7 +22,7 @@ jobs:
           test -f GEMINI.md
           test -f HERMES.md
           test -f interactive-html/SKILL.md
-          ! grep -R "/Users/joemoney" AGENTS.md CLAUDE.md GEMINI.md HERMES.md README.md interactive-html
+          ! grep -RE "/(Users|home)/[A-Za-z0-9._-]+" AGENTS.md CLAUDE.md GEMINI.md HERMES.md README.md interactive-html
       - name: Compile scripts
         run: |
           python -m py_compile interactive-html/scripts/render_report.py interactive-html/scripts/validate_report.py interactive-html/scripts/smoke_test.py
